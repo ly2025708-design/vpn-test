@@ -1,0 +1,18 @@
+name: Proxy
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install SSH
+        run: sudo apt update && sudo apt install -y openssh-server
+
+      - name: Start SSH
+        run: |
+          sudo service ssh start
+          echo "root:123456" | sudo chpasswd
+
+      - name: Keep Alive
+        run: sleep 6h
